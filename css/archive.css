@@ -929,12 +929,12 @@ body :is(p,h2,h3,h4,h5,h6,dt,dd,li,small,figcaption,summary,button,a),
 .intro .intro-bottom{display:grid;grid-template-columns:40% 1fr;align-items:start;margin-top:0;gap:0}
 .intro .hero-location{font-size:clamp(11px,1.1vw,16px);line-height:1.9}
 .intro .hero-message>p{font-size:clamp(26px,3.5vw,54px);font-weight:500;line-height:1.4;letter-spacing:-.035em;margin:0}
-.hero-message>span{display:block;margin-top:24px;font-size:clamp(12px,1.2vw,18px);color:#d7d0c9}
+.hero-message>span{display:block;margin-top:16px;font-size:clamp(12px,1.2vw,18px);color:#d7d0c9}
 .hero-bottom-meta{display:flex;justify-content:space-between;gap:16px;margin-top:auto;padding-top:90px;font-size:11px;letter-spacing:.02em}
 .hero-bottom-meta a{display:block;font-size:11px}
 .navigation-open .horizon-scene,.navigation-open .hero-bottom-meta{display:none}
 .navigation-open .intro{min-height:0}
-@media(max-width:850px){.intro{min-height:620px;padding-top:24px}.intro h1{font-size:26vw;margin-bottom:48px}.intro .intro-bottom{grid-template-columns:1fr;gap:24px}.hero-message>span{margin-top:18px}.hero-bottom-meta{font-size:9px;padding-top:85px}.hero-bottom-meta a{font-size:9px}.horizon-arc{top:72%;width:165%;left:-32.5%}}
+@media(max-width:850px){.intro{min-height:620px;padding-top:24px}.intro h1{font-size:26vw;margin-bottom:48px}.intro .intro-bottom{grid-template-columns:1fr;gap:24px}.hero-message>span{margin-top:16px}.hero-bottom-meta{font-size:9px;padding-top:85px}.hero-bottom-meta a{font-size:9px}.horizon-arc{top:72%;width:165%;left:-32.5%}}
 @media(prefers-reduced-motion:reduce){.horizon-arc{transform:none}}
 
 /* Keep one hero interaction: background light fades on scroll. */
@@ -1051,7 +1051,7 @@ body.detail-open::after{display:none}
  .builder-block-heading{display:block;margin-top:48px}.builder-pains{grid-template-columns:1fr;gap:24px}
  .builder-pains h5{font-size:21px}.builder-pains>article{padding-top:20px}
  .builder-bottleneck{grid-template-columns:1fr;gap:10px;padding:20px}.builder-bottleneck p{font-size:17px}
- .builder-comparison-row{grid-template-columns:1fr;margin-bottom:24px}.builder-comparison-row>div{padding:20px}
+ .builder-comparison-row{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px;align-items:stretch}.builder-comparison-row>div{min-width:0;padding:16px 12px}.builder-comparison-row small{font-size:12px;line-height:1.5;overflow-wrap:anywhere}.builder-comparison-row p{font-size:14px;line-height:1.75;word-break:normal;overflow-wrap:anywhere}.builder-comparison-row>div:first-child{background:#191919}
 }
 
 /* UX audit: preserve the hero, clarify reading and navigation. */
@@ -1211,3 +1211,22 @@ body.detail-open::after{display:none}
 .content-carousel .archive-art-caption::after,
 .content-carousel .archive-art-caption>span::before,
 .content-carousel .archive-art-caption>span::after{content:none!important;display:none!important}
+
+/* Align the compact KIM strip with the open navigation panel. */
+.navigation-open .intro{left:var(--page-inset);width:calc(100% - 2 * var(--page-inset));margin-inline:0;padding-inline:0;box-sizing:border-box}
+
+/* Keep image navigation visible over both light and dark artwork. */
+.slide-modal-controls button span,.content-preview-controls button span{filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000b)}
+
+/* Keep the project narrative alongside the scrolling media gallery. */
+@media(min-width:851px){.project-detail .detail-hero{position:sticky;top:64px;align-self:start;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;padding-bottom:16px}}
+
+.builder-pains>article>h5:first-child{margin-top:0}
+
+/* Pain point title and description spacing. */
+.builder-pains>article>h5,.builder-pains>article>h5:first-child{margin:0 0 8px}
+.builder-pains>article>p{margin:0}
+
+/* Index contains only the four requested disciplines. */
+.index-simple-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px 0;border-bottom:1px solid #666}
+.index-simple-links a{font-size:clamp(16px,1.5vw,22px);line-height:1.6;text-decoration:none}

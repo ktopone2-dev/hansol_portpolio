@@ -2,3 +2,7 @@
 .image-pagination button{position:relative;transition:width 550ms cubic-bezier(.25,.8,.25,1),flex-basis 550ms cubic-bezier(.25,.8,.25,1),background 250ms ease}.image-pagination button::before{content:"";position:absolute;inset:-10px -4px;border-radius:999px}.content-slider-track{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.content-slide{scroll-snap-align:start;scroll-snap-stop:always}.slide-modal-stage{overflow:hidden}.modal-pagination{bottom:24px}
 
 .slide-modal-stage{position:relative;isolation:isolate}.slide-modal-stage .slide-modal-controls{z-index:4}.slide-modal-stage .modal-pagination{z-index:5}
+
+/* ACG editorial uses a consistent 4:5 crop in the gallery. */
+.slide-modal-stage img.slide-modal-image[src*="acg-alpine-"]{aspect-ratio:4 / 5;width:min(calc((100svh - 120px)*.8),calc(100vw - 32px));height:auto;max-height:none;object-fit:cover;object-position:center}
+#ai-image img[src*="acg-alpine-"]{aspect-ratio:4 / 5;object-fit:cover;object-position:center}

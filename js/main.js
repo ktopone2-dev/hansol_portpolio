@@ -392,7 +392,6 @@ function initContentAutoSlide(){
   const direction=rowIndex%2===0?-1:1;
   function measure(){cycle=track.children[count].offsetLeft-track.children[0].offsetLeft;if(cycle>0){position=cycle;track.scrollLeft=position;}}
   function pauseBriefly(){resumeAt=performance.now()+6000;position=track.scrollLeft;}
-  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!frame){last=0;frame=requestAnimationFrame(tick)}},{threshold:.05}).observe(track);else visible=true;
   track.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('.archive-art-caption'))return;dragging=true;pauseBriefly();suppressClickUntil=0;if(event.pointerType==='mouse')mouseDrag={id:event.pointerId,x:event.clientX,scroll:track.scrollLeft,moved:false};});
   track.addEventListener('pointermove',event=>{if(!mouseDrag||event.pointerId!==mouseDrag.id)return;const distance=event.clientX-mouseDrag.x;if(!mouseDrag.moved&&Math.abs(distance)<6)return;if(!mouseDrag.moved){mouseDrag.moved=true;track.setPointerCapture(event.pointerId);track.classList.add('is-dragging');}event.preventDefault();let next=mouseDrag.scroll-distance;if(cycle>0){while(next<cycle){next+=cycle;mouseDrag.scroll+=cycle;}while(next>=cycle*2){next-=cycle;mouseDrag.scroll-=cycle;}}track.scrollLeft=next;position=next;});
   function releaseDrag(){if(mouseDrag?.moved)suppressClickUntil=performance.now()+300;mouseDrag=null;track.classList.remove('is-dragging');if(dragging){dragging=false;pauseBriefly();}}
@@ -401,12 +400,7 @@ function initContentAutoSlide(){
   root.addEventListener('click',event=>{if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
   root.addEventListener('wheel',pauseBriefly,{passive:true});root.addEventListener('keydown',pauseBriefly);
   track.addEventListener('scroll',()=>{position=track.scrollLeft},{passive:true});
-  function tick(now){frame=0;const delta=last?Math.min(now-last,40):0;last=now;
-   const blocked=preference.matches||document.hidden||!visible||dragging||now<resumeAt||root.matches(':hover')||!!root.querySelector(':focus-visible')||!!document.querySelector('dialog[open]')||document.body.classList.contains('detail-open')||document.body.classList.contains('nav-floating');
-   if(!blocked&&cycle>0){position+=direction*delta*.028;if(position<1)position+=cycle;else if(position>=cycle*2)position-=cycle;track.scrollLeft=position;}
-   if(visible)frame=requestAnimationFrame(tick);
-  }
-  new ResizeObserver(measure).observe(track);measure();if(visible)frame=requestAnimationFrame(tick);
+  new ResizeObserver(measure).observe(track);measure();
   preference.addEventListener('change',pauseBriefly);
  });
 }

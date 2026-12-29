@@ -1,0 +1,34 @@
+/* Shared horizontal layout for Home and About. */
+:root{--page-max:1600px;--page-gutter:32px;--ds-gutter:32px}
+body:not(.about-page) #portfolio-main>.intro,
+body:not(.about-page) #portfolio-main>.work,
+body:not(.about-page)>.site-footer{box-sizing:border-box;width:100%;max-width:var(--page-max);margin-left:auto;margin-right:auto;padding-left:var(--page-gutter)!important;padding-right:var(--page-gutter)!important}
+.about-page>.page{box-sizing:border-box;width:100%;max-width:var(--page-max);margin-inline:auto;padding-inline:var(--page-gutter)}
+body>.wordmark{left:max(var(--page-gutter),calc((100vw - var(--page-max))/2 + var(--page-gutter)))}
+body>.site-header{padding-inline:max(var(--page-gutter),calc((100vw - var(--page-max))/2 + var(--page-gutter)))!important}
+@media(max-width:850px){:root{--page-gutter:16px;--ds-gutter:16px}}
+/* All project details share the same header and content edges. */
+body.detail-open .project-detail .detail-topbar{position:sticky;top:0;z-index:80;box-sizing:border-box;width:100%;height:96px;min-height:96px;padding:26px max(var(--page-gutter),calc((100vw - var(--page-max))/2 + var(--page-gutter)))!important;display:flex;align-items:flex-start;border:0!important;box-shadow:none!important;background:#080808}
+body.detail-open .project-detail .detail-topbar button[data-close]{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:64px;min-height:44px;margin:0 0 0 auto;padding:0;font-size:13px;line-height:1.2}
+body.detail-open .project-detail .detail-topbar button[data-close] span{font-size:24px;line-height:1}
+body.detail-open>.wordmark{top:26px;line-height:44px}
+.project-detail.renewal-detail .detail-layout,.project-detail.renewal-detail .ux-case-content{box-sizing:border-box;width:100%;max-width:var(--page-max);margin-inline:auto;padding:40px var(--page-gutter) 0!important}
+.project-detail.renewal-detail .more-projects{box-sizing:border-box;width:100%;max-width:var(--page-max);margin-inline:auto;padding-inline:var(--page-gutter)}
+.project-detail.renewal-detail .detail-project-bar h1{margin:0;overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:850px){body.detail-open .project-detail .detail-topbar{height:80px;min-height:80px;padding-block:12px!important}body.detail-open>.wordmark{top:12px}.project-detail.renewal-detail .detail-layout,.project-detail.renewal-detail .ux-case-content{padding-top:24px!important}}
+
+.site-footer.contact-footer .footer-brand{margin:0 0 24px}.site-footer.contact-footer .footer-contacts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:32px}.site-footer.contact-footer .footer-contacts .footer-email{font-size:clamp(20px,2.2vw,32px);line-height:1.4;color:#aaa;overflow-wrap:anywhere}@media(max-width:850px){.site-footer.contact-footer .footer-contacts{flex-direction:column;gap:8px;margin-bottom:24px}.site-footer.contact-footer .footer-contacts .footer-email{font-size:20px}}
+/* Keep closing controls readable over bright project images. */
+body.detail-open .project-detail .detail-topbar{background-color:#080808!important;isolation:isolate}
+
+.detail-topbar .detail-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-left:76px;padding:10px 14px;border-radius:12px;background:#1d1d1d;color:#ccc;text-decoration:none;font-size:12px;line-height:20px}@media(max-width:850px){.detail-topbar .detail-home{margin-left:64px}}
+
+/* Hero identity sits above the introduction with room below the fixed navigation. */
+#portfolio-main .hero-message>.hero-name{max-width:100%;margin:0 0 16px;font-family:inherit;font-size:clamp(48px,8vw,112px);font-weight:800;line-height:1.05;letter-spacing:-.065em;color:#eee;text-shadow:none;overflow-wrap:normal;word-break:normal}@media(max-width:850px){#portfolio-main .hero-message>.hero-name{font-size:clamp(38px,10vw,72px);margin-bottom:12px}}
+
+/* Main UX/UI project preview hover. */
+.builder-project-banner .card-media{position:relative;overflow:hidden}
+.builder-project-banner .card-media::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.72);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.builder-project-banner .card-media::after{content:"View more +";position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;font:500 16px/1.4 Pretendard,Arial,sans-serif;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.builder-project-banner:hover .card-media::before,.builder-project-banner:hover .card-media::after,.builder-project-banner:focus-visible .card-media::before,.builder-project-banner:focus-visible .card-media::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.builder-project-banner .card-media::before,.builder-project-banner .card-media::after{transition:none}}

@@ -97,3 +97,11 @@ details[open]>summary>.disclosure-icon::after{transform:rotate(180deg)}
 .intro .hero-message{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .intro .hero-message>p{margin:0;line-height:1.15}
 .intro .hero-message>span{margin:0;line-height:1.25}
+
+/* Keep disclosure actions together, including dynamically rendered builder content. */
+details>summary{justify-content:flex-start!important;gap:8px!important}
+details>summary>.disclosure-icon{margin-left:0!important;margin-inline-start:0!important;flex:0 0 14px}
+.builder-launch-process{margin:48px 0}.builder-launch-process .workflow-change{margin:0;padding-top:0}.builder-launch-process .workflow-supporting>summary{display:inline-flex!important;min-height:44px;padding:8px 0!important;width:auto!important}
+/* Detail header stays clear of the independently positioned KIM logo. */
+body.detail-open .project-detail .detail-topbar{border:0!important;box-shadow:none!important;background-image:none!important}
+body.detail-open .project-detail .detail-topbar::before,body.detail-open .project-detail .detail-topbar::after{display:none!important}

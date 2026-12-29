@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="660" viewBox="0 0 1440 660" role="img"><title>발매 페이지 제작 프로세스 AS IS / TO BE</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#999" stroke-width="1"/></marker></defs><rect width="1440" height="660" fill="#101010"/><style>text{font-family:Pretendard,Arial,sans-serif;fill:#eee}@media(prefers-reduced-motion:no-preference){path[marker-end]{stroke-dasharray:1000;stroke-dashoffset:1000;animation:connect 1.5s ease forwards}@keyframes connect{to{stroke-dashoffset:0}}}</style>
+<text x="32" y="44" font-size="26" style="fill:#eee">발매 페이지 제작 프로세스 개선</text>
+<text x="32" y="76" font-size="16" style="fill:#999">작업 소요 시간 · 작업 오류 · 소통 시간 감소</text>
+<text x="32" y="130" font-size="18" style="fill:#aaa">AS IS · 소요 시간 30분</text>
+<rect x="32" y="154" width="260" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="48" y="186" font-size="18" style="fill:#eee">온라인 기획 담당자</text>
+<text x="48" y="215" font-size="14" style="fill:#aaa">브랜드에 발매 정보 · 이미지 요청</text>
+<rect x="360" y="154" width="260" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="376" y="186" font-size="18" style="fill:#eee">브랜드 담당자</text>
+<text x="376" y="215" font-size="14" style="fill:#aaa">자료 취합 후 전달</text>
+<rect x="688" y="154" width="260" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="704" y="186" font-size="18" style="fill:#eee">디자이너</text>
+<text x="704" y="215" font-size="14" style="fill:#aaa">내용 확인 · 페이지 제작</text>
+<path d="M292 210H360" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M620 210H688" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M818 266V290H490V266" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="490" y="313" font-size="14" style="fill:#aaa">누락된 정보 재요청 · 확인과 재전달 반복</text>
+<text x="990" y="195" font-size="18" style="fill:#eee">소통 병목 발생</text>
+<text x="990" y="225" font-size="14" style="fill:#aaa">디자이너가 필요한 정보를 다시 요청</text>
+<text x="32" y="371" font-size="18" style="fill:#eee">TO BE · 소요 시간 10분</text>
+<rect x="32" y="398" width="248" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="48" y="430" font-size="18" style="fill:#eee">브랜드 담당자</text>
+<text x="48" y="459" font-size="14" style="fill:#aaa">데이터 시트 직접 작성</text>
+<text x="48" y="483" font-size="14" style="fill:#aaa">디자이너 소통 병목 감소</text>
+<path d="M280 454H312" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="312" y="398" width="248" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="328" y="430" font-size="18" style="fill:#eee">온라인 / 오프라인 MD</text>
+<text x="328" y="459" font-size="14" style="fill:#aaa">슬랙 워크플로우 자동화</text>
+<text x="328" y="483" font-size="14" style="fill:#aaa">요청 정보와 데이터 시트 전달</text>
+<path d="M560 454H592" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="592" y="398" width="248" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="608" y="430" font-size="18" style="fill:#eee">디자이너 · AI</text>
+<text x="608" y="459" font-size="14" style="fill:#aaa">데이터 시트 연결</text>
+<text x="608" y="483" font-size="14" style="fill:#aaa">요청 조건을 AI에 전달</text>
+<path d="M840 454H872" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="872" y="398" width="248" height="112" rx="4" fill="#e8e8e8" stroke="#777"/>
+<text x="888" y="430" font-size="18" style="fill:#111">페이지 제작</text>
+<text x="888" y="459" font-size="14" style="fill:#444">AI 페이지 유형 판단</text>
+<text x="888" y="483" font-size="14" style="fill:#444">기획전 코드 생성</text>
+<path d="M1120 454H1152" fill="none" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1152" y="398" width="248" height="112" rx="4" fill="#181818" stroke="#777"/>
+<text x="1168" y="430" font-size="18" style="fill:#eee">검수 · 페이지 오픈</text>
+<text x="1168" y="459" font-size="14" style="fill:#aaa">디자이너 / 기획자 검수</text>
+<text x="1168" y="483" font-size="14" style="fill:#aaa">확인 후 페이지 오픈</text>
+<text x="32" y="570" font-size="14" style="fill:#999">직접 바꾼 부분</text>
+<text x="32" y="604" font-size="18" style="fill:#eee">요청 데이터 표준화 / 슬랙 워크플로우 자동화 / AI 데이터 연결 / 제작 · 검수 흐름 통합</text>
+</svg>

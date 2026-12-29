@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="610" viewBox="0 0 1440 610" role="img"><title>브랜드 에셋 수집 자동화</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#999999"/></marker></defs><rect width="1440" height="610" fill="#101010"/><style>text{font-family:Pretendard,Arial,sans-serif;fill:#eeeeee}@media(prefers-reduced-motion:no-preference){rect[rx]{animation:node-reveal .8s ease both}path[marker-end]{stroke-dasharray:800;stroke-dashoffset:800;animation:flow-connect 1.8s ease .35s forwards}@keyframes node-reveal{from{opacity:0}to{opacity:1}}@keyframes flow-connect{to{stroke-dashoffset:0}}}</style>
 <text x="32" y="44" font-size="26" fill="#eeeeee" style="fill:#eeeeee">브랜드 에셋 수집 자동화</text>
 <text x="32" y="76" font-size="16" fill="#999999" style="fill:#999999">10개 기준 30분 → 10분 · 자동화가 실행되는 동안 다른 작업 병행</text>
-<text x="32" y="135" font-size="16" fill="#999999" style="fill:#999999">이전 · 매 단계 직접 작업 / 30분</text>
+<text x="32" y="135" font-size="16" fill="#999999" style="fill:#999999">AS IS · 매 단계 직접 작업 / 30분</text>
 <rect x="32" y="160" width="300" height="76" rx="4" fill="#181818" stroke="#777777"/>
 <text x="48" y="191" font-size="18" fill="#eeeeee" style="fill:#eeeeee">입고대장 메일 확인</text>
 <text x="48" y="216" font-size="13" fill="#aaaaaa" style="fill:#aaaaaa">메일을 매번 직접 확인</text>
@@ -17,7 +17,7 @@
 <rect x="1082" y="160" width="300" height="76" rx="4" fill="#181818" stroke="#777777"/>
 <text x="1098" y="191" font-size="18" fill="#eeeeee" style="fill:#eeeeee">PSD 파일 생성</text>
 <text x="1098" y="216" font-size="13" fill="#aaaaaa" style="fill:#aaaaaa">파일을 하나씩 새로 생성</text>
-<text x="32" y="305" font-size="16" fill="#eeeeee" style="fill:#eeeeee">개선 · 메일과 수집 자동화 연결 / 10분</text>
+<text x="32" y="305" font-size="16" fill="#eeeeee" style="fill:#eeeeee">TO BE · 메일과 수집 자동화 연결 / 10분</text>
 <rect x="32" y="355" width="270" height="76" rx="4" fill="#181818" stroke="#777777"/>
 <text x="48" y="386" font-size="18" fill="#eeeeee" style="fill:#eeeeee">입고대장 메일 자동화</text>
 <text x="48" y="411" font-size="13" fill="#aaaaaa" style="fill:#aaaaaa">메일과 자동 작업 연동</text>

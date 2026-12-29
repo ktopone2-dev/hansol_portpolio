@@ -1,0 +1,58 @@
+/* Portfolio-wide UI: shared typography, surfaces and spacing. */
+:root{--ui-bg:#080808;--ui-fg:#eee;--ui-muted:#aaa;--ui-line:#353535;--ui-surface:#1d1d1d;--ui-radius:6px;--ui-max:1600px;--ui-gutter:32px}
+body{background:var(--ui-bg);color:var(--ui-fg);font-family:Pretendard,Arial,sans-serif}
+.about-page .section-head h2,.guide-page main h2{font-weight:500;letter-spacing:-.045em;line-height:1.2}
+.about-page .section-head span,.guide-page .label,.guide-page .caption{font-size:12px;font-weight:400;color:var(--ui-muted);letter-spacing:normal}
+.guide-page>header{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;height:96px;max-width:var(--ui-max);margin:auto;padding:26px var(--ui-gutter);border:0;background:rgba(8,8,8,.85);backdrop-filter:blur(18px)}
+.guide-page>header>a{font-size:28px;font-weight:800;line-height:44px;letter-spacing:-.055em;text-decoration:none}
+.guide-page>header .guide-close{font-size:13px;font-weight:400;letter-spacing:0;min-height:44px;display:flex;align-items:center;gap:10px}
+.guide-page>main{box-sizing:border-box;width:100%;max-width:var(--ui-max);padding:40px var(--ui-gutter) 0;margin:auto}
+.guide-page main>.intro{display:block;min-height:0;height:auto;margin:0 0 32px;padding:0!important}
+.guide-page main h1{font-size:clamp(38px,4.4vw,64px);font-weight:500;line-height:1.14;letter-spacing:-.055em;margin:0}
+.guide-page main h2{font-size:clamp(30px,3vw,44px);margin:0 0 16px}
+.guide-page main h3{font-size:22px;font-weight:500;margin:0 0 8px}
+.guide-page main p{font-size:16px;line-height:1.7;color:var(--ui-muted);margin:8px 0 0}
+.guide-page main>section{padding:64px 0;border-color:var(--ui-line)}
+.guide-page main>nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.guide-page button,.guide-page .tag{font-family:inherit;border:0;border-radius:var(--ui-radius);background:var(--ui-surface);color:#bcbcbc;padding:12px 16px;font-size:12px;min-height:44px;cursor:pointer}
+.guide-page button[aria-selected=true],.guide-page button.active{background:#eee;color:#111}
+.guide-page .card,.guide-page .type-detail{border:0;border-radius:var(--ui-radius);background:#151515;padding:28px}
+.guide-page .flow div{border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:#151515}
+.guide-page .flow div:not(:last-child):after{background:var(--ui-bg)}
+.guide-page>footer{max-width:var(--ui-max);margin:auto;padding:32px var(--ui-gutter);border-color:var(--ui-line);font-size:12px}
+.workflow-comparison>.workflow-before,.workflow-comparison>.workflow-after{border:0!important;border-radius:var(--ui-radius)!important;padding:28px!important}
+.workflow-comparison>.workflow-before{background:#151515!important;color:#eee}.workflow-comparison>.workflow-after{background:#e8e8e6!important;color:#171717}
+.workflow-kicker{font-family:inherit!important;font-size:12px!important;letter-spacing:0!important}.workflow-change h4{font-weight:500!important;letter-spacing:-.035em}.asset-results{border-color:var(--ui-line)!important;border-radius:var(--ui-radius)!important}
+@media(max-width:850px){:root{--ui-gutter:16px}.guide-page>header{height:80px;padding-block:12px}.guide-page>main{padding-top:24px}.guide-page main h1{font-size:36px}.guide-page main>section{padding:40px 0}.guide-page main>nav{flex-direction:row}.guide-page .grid,.guide-page .step,.guide-page .type-layout{grid-template-columns:1fr}.guide-page .card,.guide-page .type-detail{padding:20px}.workflow-comparison>.workflow-before,.workflow-comparison>.workflow-after{padding:24px!important}}
+
+/* A single hierarchy for titles and the contact footer. */
+.about-page .section-head h2,.guide-page main h2{font-size:clamp(36px,4vw,56px)!important;font-weight:500!important;line-height:1.08!important}
+.about-page .section-head{align-items:baseline;margin-bottom:28px}.about-page .section-head span{font-size:12px;color:#aaa}
+.site-footer.contact-footer .footer-brand,.about-page .footer .brand{font-size:clamp(48px,14.1vw,218px)!important;font-weight:750;line-height:.95!important;letter-spacing:-.065em;margin:0 0 24px!important}
+.about-page>.page>header .nav{height:56px;align-items:center;font-size:12px;padding:0 24px}.about-menu-toggle{display:none}
+#about-menu{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:20px;border:0;background:#080808;color:#eee;overflow:auto;overscroll-behavior:contain}
+.about-menu-head{display:flex;justify-content:space-between;align-items:center}.about-menu-head>a{font-size:28px;font-weight:800;letter-spacing:-.055em}.about-menu-head button,.about-menu-toggle{font:inherit;font-size:12px;color:#eee;border:0;border-radius:12px;min-height:44px;padding:12px 16px;background:#1d1d1d;cursor:pointer}
+#about-menu nav{display:grid;gap:24px;margin-top:64px}#about-menu nav>a{font-size:36px;font-weight:500;line-height:1.2}
+@media(max-width:850px){.about-page .section-head h2,.guide-page main h2{font-size:34px!important}.about-page .section-head{display:block}.about-page .section-head span{display:block;margin-top:12px}.about-page>.page>header .nav{display:none}.about-menu-toggle{display:block}.site-footer.contact-footer .footer-brand,.about-page .footer .brand{font-size:13.3vw!important}.about-page .section-head{margin-bottom:24px}}
+
+.workflow-guide-image{display:block;width:100%;height:auto}.about-page #contact,.site-footer#contact{scroll-margin-top:96px}
+/* One View more control; image overlays remain plain white text. */
+.project-context-fold>summary,.workflow-supporting>summary,.builder-case-details>summary,.detail-case-scope>summary,.builder-view-more,.workflow-evidence>a{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:fit-content!important;min-height:44px!important;margin:0;padding:12px 16px!important;border:0!important;border-radius:6px!important;background:#1d1d1d!important;color:#eee!important;font-family:inherit!important;font-size:12px!important;font-weight:500!important;line-height:20px!important;text-decoration:none!important;list-style:none!important;box-shadow:none!important}
+.project-context-fold>summary::-webkit-details-marker,.workflow-supporting>summary::-webkit-details-marker,.builder-case-details>summary::-webkit-details-marker{display:none}
+.project-context-fold>summary>.disclosure-icon,.workflow-supporting>summary>.disclosure-icon,.builder-case-details>summary>.disclosure-icon{position:relative!important;inset:auto!important;margin:0!important;width:14px!important;height:14px!important;flex:0 0 14px!important}
+.project-context-fold>summary:focus-visible,.workflow-supporting>summary:focus-visible,.builder-view-more:focus-visible{outline:2px solid #eee;outline-offset:4px}
+
+.project-context-fold>.project-context-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:24px}.project-context-grid>article{min-width:0}.project-context-grid h2{margin-bottom:8px!important}@media(max-width:850px){.project-context-fold>.project-context-grid{grid-template-columns:1fr;gap:24px}}
+/* Balanced plus/minus indicator, isolated from legacy summary span styles. */
+details>summary>.disclosure-icon{display:inline-block!important;position:relative!important;flex:0 0 12px!important;width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;vertical-align:middle;line-height:1!important;font-size:0!important}
+details>summary>.disclosure-icon::before,details>summary>.disclosure-icon::after{content:""!important;display:block!important;position:absolute!important;left:0!important;top:5.25px!important;right:auto!important;bottom:auto!important;width:12px!important;height:1.5px!important;margin:0!important;padding:0!important;border:0!important;border-radius:.75px!important;background:currentColor!important;transform-origin:6px .75px!important}
+details>summary>.disclosure-icon::before{transform:rotate(0deg)!important}details>summary>.disclosure-icon::after{transform:rotate(90deg)!important}details[open]>summary>.disclosure-icon::after{transform:rotate(180deg)!important}.builder-comparison-row{position:relative;column-gap:56px!important}.builder-comparison-row::after{content:'→';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:400;line-height:1;color:#aaa;pointer-events:none}
+.workflow-comparison>.comparison-arrow{display:flex!important;align-items:center;justify-content:center;color:#aaa;visibility:visible!important;opacity:1!important}
+@media(max-width:850px){.builder-comparison-row{row-gap:48px!important}.builder-comparison-row::after{content:'↓';top:var(--comparison-split,50%)}.workflow-comparison>.comparison-arrow{transform:rotate(90deg)}}
+
+.builder-home-tags{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:12px}.builder-home-tags span{display:inline-block;padding:6px 10px;background:#1d1d1d;border-radius:5px;color:#bcbcbc;font-size:12px;font-weight:500;line-height:20px}.builder-section-intro>.builder-home-tags+.builder-view-more{margin-top:20px}
+
+#category-sections>#uxui>.category-heading{flex-direction:row;align-items:center;justify-content:space-between}#uxui>.category-heading>.builder-view-more{margin:0;flex-shrink:0}@media(max-width:850px){#category-sections>#uxui>.category-heading{gap:12px}#uxui>.category-heading>.builder-view-more{padding:10px 12px!important}}
+/* Comparison entries use filled surfaces instead of nested outlines. */
+.workflow-comparison .comparison-steps li{border:0!important;box-shadow:none!important;border-radius:6px;background:#222!important}
+.workflow-comparison .workflow-after .comparison-steps li{border:0!important;background:#d9d9d6!important}

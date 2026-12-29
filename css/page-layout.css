@@ -34,3 +34,5 @@ body.detail-open .project-detail .detail-topbar{background-color:#080808!importa
 @media(prefers-reduced-motion:reduce){.builder-project-banner .card-media::before,.builder-project-banner .card-media::after{transition:none}}
 
 .hero-bottom-meta .hero-scroll-arrow{display:block;flex:none;width:32px;height:44px}.hero-bottom-meta>a:hover .hero-scroll-arrow{filter:brightness(1.2)}
+
+@media(max-width:850px){.intro .hero-bottom-meta>a{transform:translateY(20px)}}

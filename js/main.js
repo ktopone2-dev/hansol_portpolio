@@ -379,32 +379,15 @@ function initWorkflowStageMotion(){
 }
 /* Renewal uses opacity-only entrance motion. */
 
-function initContentAutoSlide(){
- const preference=matchMedia('(prefers-reduced-motion: reduce)');
- document.querySelectorAll('.content-carousel').forEach((root,rowIndex)=>{
-  const track=root.querySelector('.content-carousel-track');
-  if(!track||track.children.length<2||root.id==='ai-image')return;
-  const originals=[...track.children],count=originals.length;
-  for(let copy=0;copy<2;copy++)originals.forEach(card=>{const clone=card.cloneNode(true);clone.dataset.loopClone='true';clone.setAttribute('aria-hidden','true');clone.querySelectorAll('button,a,[tabindex]').forEach(el=>el.tabIndex=-1);track.appendChild(clone)});
-  root.classList.add('is-continuous');
-  let visible=false,dragging=false,resumeAt=0,last=0,position=0,cycle=0,frame=0;
-  let mouseDrag=null,suppressClickUntil=0;
-  const direction=rowIndex%2===0?-1:1;
-  function measure(){cycle=track.children[count].offsetLeft-track.children[0].offsetLeft;if(cycle>0){position=cycle;track.scrollLeft=position;}}
-  function pauseBriefly(){resumeAt=performance.now()+6000;position=track.scrollLeft;}
-  track.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('.archive-art-caption'))return;dragging=true;pauseBriefly();suppressClickUntil=0;if(event.pointerType==='mouse')mouseDrag={id:event.pointerId,x:event.clientX,scroll:track.scrollLeft,moved:false};});
-  track.addEventListener('pointermove',event=>{if(!mouseDrag||event.pointerId!==mouseDrag.id)return;const distance=event.clientX-mouseDrag.x;if(!mouseDrag.moved&&Math.abs(distance)<6)return;if(!mouseDrag.moved){mouseDrag.moved=true;track.setPointerCapture(event.pointerId);track.classList.add('is-dragging');}event.preventDefault();let next=mouseDrag.scroll-distance;if(cycle>0){while(next<cycle){next+=cycle;mouseDrag.scroll+=cycle;}while(next>=cycle*2){next-=cycle;mouseDrag.scroll-=cycle;}}track.scrollLeft=next;position=next;});
-  function releaseDrag(){if(mouseDrag?.moved)suppressClickUntil=performance.now()+300;mouseDrag=null;track.classList.remove('is-dragging');if(dragging){dragging=false;pauseBriefly();}}
-  window.addEventListener('pointerup',releaseDrag);window.addEventListener('pointercancel',releaseDrag);track.addEventListener('lostpointercapture',releaseDrag);
-  track.addEventListener('dragstart',event=>event.preventDefault());
-  root.addEventListener('click',event=>{if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
-  root.addEventListener('wheel',pauseBriefly,{passive:true});root.addEventListener('keydown',pauseBriefly);
-  track.addEventListener('scroll',()=>{position=track.scrollLeft},{passive:true});
-  new ResizeObserver(measure).observe(track);measure();
-  preference.addEventListener('change',pauseBriefly);
+function initManualContentSlides(){
+ document.querySelectorAll('.content-carousel-track').forEach(track=>{
+ let drag=null,blockUntil=0;
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false}});
+ track.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<6)return;drag.moved=true;track.setPointerCapture(e.pointerId);track.scrollLeft=drag.left-dx;e.preventDefault()});
+ function release(){if(drag?.moved)blockUntil=performance.now()+300;drag=null}track.addEventListener('pointerup',release);track.addEventListener('pointercancel',release);track.addEventListener('lostpointercapture',release);track.addEventListener('dragstart',e=>e.preventDefault());track.addEventListener('click',e=>{if(performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
  });
 }
-initContentAutoSlide();initMotionPreviews();
+initManualContentSlides();initMotionPreviews();
 
 // Suppress only the outline restored by the image dialog, not keyboard navigation.
 document.addEventListener('keydown',event=>{

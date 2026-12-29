@@ -32,3 +32,5 @@ body.detail-open .project-detail .detail-topbar{background-color:#080808!importa
 .builder-project-banner .card-media::after{content:"View more +";position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;color:#fff;font:500 16px/1.4 Pretendard,Arial,sans-serif;opacity:0;transition:opacity .25s ease;pointer-events:none}
 .builder-project-banner:hover .card-media::before,.builder-project-banner:hover .card-media::after,.builder-project-banner:focus-visible .card-media::before,.builder-project-banner:focus-visible .card-media::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.builder-project-banner .card-media::before,.builder-project-banner .card-media::after{transition:none}}
+
+.hero-bottom-meta .hero-scroll-arrow{display:block;flex:none;width:32px;height:44px}.hero-bottom-meta>a:hover .hero-scroll-arrow{filter:brightness(1.2)}

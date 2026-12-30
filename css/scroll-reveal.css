@@ -1,0 +1,9 @@
+/* One entrance per element; transform and opacity never affect layout. */
+html body .scroll-reveal{opacity:0;transform:translate3d(0,32px,0)!important;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)!important;transition-delay:var(--reveal-delay,0ms)!important;}
+html body .scroll-reveal.scroll-revealed{opacity:1;transform:translate3d(0,0,0)!important;}
+html body .scroll-reveal:focus-within{opacity:1;transform:none!important;}
+@media(prefers-reduced-motion:reduce){html body .scroll-reveal{opacity:1;transform:none!important;transition:none!important;}}
+@media print{html body .scroll-reveal{opacity:1!important;transform:none!important;transition:none!important;}}
+
+/* Horizontal tracks must never capture vertical page scrolling. */
+html body .content-carousel-track,html body #pages .project-grid{overflow-x:auto;overflow-y:hidden;overscroll-behavior-y:auto;touch-action:pan-x pan-y;}

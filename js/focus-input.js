@@ -1,0 +1,1 @@
+(()=>{document.addEventListener('keydown',event=>{if(event.key==='Tab')document.body.classList.add('keyboard-navigation');},true);document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard-navigation'),true);})();

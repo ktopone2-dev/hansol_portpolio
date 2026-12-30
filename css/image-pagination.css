@@ -6,3 +6,8 @@
 /* ACG editorial uses a consistent 4:5 crop in the gallery. */
 .slide-modal-stage img.slide-modal-image[src*="acg-alpine-"]{aspect-ratio:4 / 5;width:min(calc((100svh - 120px)*.8),calc(100vw - 32px));height:auto;max-height:none;object-fit:cover;object-position:center}
 #ai-image img[src*="acg-alpine-"]{aspect-ratio:4 / 5;object-fit:cover;object-position:center}
+
+/* Pagination markers only: no plate over the artwork. */
+.image-pagination{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;overflow:visible;padding:8px 10px;}
+.image-pagination button{background:#fff!important;opacity:.5;box-shadow:0 0 0 1px rgba(0,0,0,.35);}
+.image-pagination button[aria-current=true]{background:var(--accent,#ff6b35)!important;opacity:1;}

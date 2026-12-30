@@ -29,3 +29,5 @@ html body .mobile-nav-toggle:hover,html body .mobile-nav-close:hover,html body.d
 html body .content-image-badge,html body #pages .card-media .project-view-more,html body .builder-project-banner .card-media::after,html body .kasina-case .case-preview-overlay,html body .portfolio-guide-document .guide-view-overlay{color:#fff!important;mix-blend-mode:difference;text-shadow:none!important;background:transparent!important;}
 /* Keep text separate from the darkening layer so inversion uses the image. */
 html body .builder-project-banner .card-media::before{background:transparent!important;}
+
+html body .slide-modal>.slide-modal-close,html body .editorial-toolbar>[data-editorial-close]{position:fixed;left:16px;right:auto;top:16px;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:44px;height:44px;padding:10px 16px;border:0!important;border-radius:10px;outline:none;z-index:20;font:650 12px/24px Pretendard,Arial,sans-serif;}

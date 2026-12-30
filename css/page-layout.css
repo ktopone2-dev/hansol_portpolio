@@ -76,3 +76,5 @@ body.detail-open .project-detail .detail-topbar button[data-close],body.detail-o
 @media(max-width:1000px){.project-detail.renewal-detail .detail-layout{display:flex!important;flex-direction:column!important;}.project-detail.renewal-detail .detail-hero,.project-detail.renewal-detail .detail-images{width:100%;min-width:0;}}
 
 .builder-home-layout .builder-view-below{display:inline-flex;justify-self:start;align-items:center;margin-top:16px;padding:8px 0;background:transparent!important;border:0;box-shadow:none;font-size:14px;font-weight:600;color:#eee;text-decoration:none;}
+
+.builder-section-intro .builder-view-below{margin-top:24px;padding:0;min-height:44px;}.builder-project-banner .card-media::after,.builder-project-banner .card-media::before{content:none!important;}

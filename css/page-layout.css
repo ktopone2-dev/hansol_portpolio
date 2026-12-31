@@ -33,7 +33,7 @@ body.detail-open .project-detail .detail-topbar{background-color:transparent!imp
 .builder-project-banner:hover .card-media::before,.builder-project-banner:hover .card-media::after,.builder-project-banner:focus-visible .card-media::before,.builder-project-banner:focus-visible .card-media::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.builder-project-banner .card-media::before,.builder-project-banner .card-media::after{transition:none}}
 
-.hero-bottom-meta .hero-scroll-arrow{display:block;flex:none;width:32px;height:44px}.hero-bottom-meta>a:hover .hero-scroll-arrow{filter:brightness(1.2)}
+.hero-bottom-meta .hero-scroll-arrow{display:block;flex:none;width:16px;height:22px}.hero-bottom-meta>a:hover .hero-scroll-arrow{filter:brightness(1.2)}
 
 @media(max-width:850px){.intro .hero-bottom-meta>a{transform:translateY(20px)}}
 
@@ -61,7 +61,7 @@ body.detail-open .project-detail .detail-topbar button[data-close],body.detail-o
 /* Web design detail: text at left, original project screens at right. */
 @media(min-width:1001px){
 .project-detail.renewal-detail .detail-layout{display:grid!important;grid-template-columns:minmax(0,0.85fr) minmax(0,1.65fr)!important;align-items:start!important;gap:clamp(36px,4vw,72px)!important;padding-top:40px!important;}
-.project-detail.renewal-detail .detail-hero{width:100%;min-width:0;padding:0!important;}
+.project-detail.renewal-detail .detail-hero{width:100%;min-width:0;padding:0!important;position:sticky!important;top:112px!important;align-self:start;max-height:none!important;overflow:visible!important;}
 .project-detail.renewal-detail .detail-aside{width:100%;max-width:none;position:static!important;}
 .project-detail.renewal-detail .detail-images{width:100%;min-width:0;margin:0!important;padding:0!important;}
 .project-detail.renewal-detail .detail-project-bar>h1{font-size:clamp(36px,4vw,64px)!important;line-height:1.08!important;overflow-wrap:break-word;}
@@ -69,8 +69,8 @@ body.detail-open .project-detail .detail-topbar button[data-close],body.detail-o
 .project-detail.renewal-detail .project-context-grid{display:grid!important;grid-template-columns:1fr!important;gap:32px!important;}
 .project-detail.renewal-detail .renewal-overview{margin-top:32px;}
 .project-detail.renewal-detail .detail-hero .detail-aside .project-credits{margin-top:28px!important;gap:16px!important;}
-.project-detail.renewal-detail .detail-hero :is(h2,h3){font-size:24px!important;}
-.project-detail.renewal-detail .detail-hero p{font-size:15px!important;line-height:1.8!important;}
+.project-detail.renewal-detail .detail-hero :is(h2,h3){font-size:18px!important;}
+.project-detail.renewal-detail .detail-hero p{font-size:14px!important;line-height:1.8!important;}
 .project-detail.renewal-detail .project-screen-gallery{margin-top:0!important;}
 }
 @media(max-width:1000px){.project-detail.renewal-detail .detail-layout{display:flex!important;flex-direction:column!important;}.project-detail.renewal-detail .detail-hero,.project-detail.renewal-detail .detail-images{width:100%;min-width:0;}}
@@ -98,3 +98,15 @@ body.detail-open .project-detail .detail-topbar button[data-close],body.detail-o
 .portfolio-guide-pages{display:grid;gap:28px;}.guide-page-caption{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:12px;line-height:1.5;color:#aaa;}.guide-page-caption>span:first-child{color:var(--accent,#ff6b35);white-space:nowrap;}@media(max-width:850px){.portfolio-guide-pages{gap:24px;}}
 
 .public-guide-note{font-size:13px;color:#888;margin:0 0 24px;}.public-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}.public-guide-grid article{padding:24px;background:#181818;border-radius:5px;}.public-guide-grid small{font-size:11px;color:var(--accent,#ff6b35);}.public-guide-grid h5{font-size:22px;font-weight:500;margin:16px 0 12px;}.public-guide-grid p{font-size:14px;line-height:1.7;color:#aaa;margin:0;}@media(max-width:850px){.public-guide-grid{grid-template-columns:1fr;gap:24px;}}
+/* Diffuse horizon light: broad falloff instead of a bright rim. */
+.horizon-atmosphere{background:radial-gradient(ellipse 65% 60% at 50% 85%,rgba(135,66,40,.48) 0%,rgba(97,45,29,.35) 24%,rgba(57,28,23,.26) 46%,rgba(22,14,12,.15) 66%,transparent 88%);filter:blur(32px);}
+.horizon-arc{background:#080808;box-shadow:0 -18px 65px rgba(182,101,61,.16),0 -65px 150px rgba(130,58,35,.22),0 -120px 240px rgba(88,38,27,.16);filter:blur(24px);}
+
+/* Shorter home hero: halve the former 940px / 620px lead-in. */
+#portfolio-main>.intro{min-height:clamp(290px,38vw,470px);height:auto;padding-top:96px!important;padding-bottom:24px!important;}
+#portfolio-main>.intro .hero-bottom-meta{padding-top:24px;margin-top:0;justify-content:center;}
+@media(max-width:850px){#portfolio-main>.intro{min-height:310px;padding-top:80px!important;padding-bottom:24px!important;}#portfolio-main>.intro .hero-bottom-meta{padding-top:24px;}#portfolio-main>.intro .hero-bottom-meta>a{transform:none;}}
+
+/* Shared detail explanation typography, desktop and mobile. */
+.project-detail.renewal-detail .detail-hero :is(.renewal-overview,.project-case-story,.project-context-grid) :is(h2,h3){font-size:18px!important;}
+.project-detail.renewal-detail .detail-hero :is(.renewal-overview,.project-case-story,.project-context-grid) p{font-size:14px!important;line-height:1.8!important;}

@@ -2,10 +2,9 @@
 .kasina-case .impact-chart-heading h3 strong,.kasina-case .impact-chart-heading b,.kasina-case .time-saved span{color:var(--accent)}
 .kasina-case .after-bar{background:var(--accent)}
 .kasina-case .time-saved{border-color:var(--accent)}
-.image-pagination button[aria-current=true]{background:var(--accent)}
-.site-header .header-menu-group button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
-.site-header :is(a,button):hover,.index-panel a:hover,.mobile-navigation a:hover,.kasina-case .case-button:hover,.detail-live-link:hover{color:var(--accent)}
-body.detail-open .project-detail .detail-topbar button[data-close]:hover,body.detail-open>.site-header .mobile-nav-toggle:hover{color:var(--accent);background:var(--accent-soft)}
+.image-pagination button[aria-current=true]{background:#fff}
+.kasina-case .case-button:hover,.detail-live-link:hover{color:var(--accent)}
+body.detail-open .project-detail .detail-topbar button[data-close]:hover,body.detail-open>.site-header .mobile-nav-toggle:hover{color:#fff;background:rgba(255,255,255,.12)}
 :is(.site-header,.mobile-navigation,.project-detail) :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 /* UX/UI case study accents follow the same hierarchy as the main navigation. */
 .kasina-case .sheet-head>small,.kasina-case .guide-frame figcaption>small,.kasina-case .actual-ui-labels small,.kasina-case .steps small{color:var(--accent)}
@@ -31,3 +30,6 @@ html body .content-image-badge,html body #pages .card-media .project-view-more,h
 html body .builder-project-banner .card-media::before{background:transparent!important;}
 
 html body .slide-modal>.slide-modal-close,html body .editorial-toolbar>[data-editorial-close]{position:fixed;left:16px;right:auto;top:16px;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:44px;height:44px;padding:10px 16px;border:0!important;border-radius:10px;outline:none;z-index:20;font:650 12px/24px Pretendard,Arial,sans-serif;}
+
+/* About capabilities: shared orange accent, neutral reading text. */
+.about-page .cap-list small,.about-page .about-sphere li{color:var(--accent,#ff6b35)}

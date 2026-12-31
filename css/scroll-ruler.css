@@ -1,0 +1,16 @@
+/* Shared page-position ruler. Neutral ticks, no track or coloured fill. */
+.scroll-ruler{position:fixed;z-index:25;left:0;right:auto;top:76px;bottom:24px;width:20px;cursor:ns-resize;touch-action:none;user-select:none;--scroll-position:0}
+.scroll-ruler::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:6px;background:repeating-linear-gradient(to bottom,#484848 0 2px,transparent 2px 14px);pointer-events:none}
+.scroll-ruler-thumb{position:absolute;left:5px;width:6px;height:2px;top:calc(var(--scroll-position) * (100% - 2px));background:#ddd;pointer-events:none}
+.scroll-ruler:focus-visible{outline:1px solid #aaa;outline-offset:-1px}
+.scroll-ruler:hover::before{filter:brightness(1.2)}
+.scroll-ruler[hidden],.navigation-open .scroll-ruler,.nav-floating .scroll-ruler,.mobile-nav-open .scroll-ruler,.slide-modal-open .scroll-ruler,body:has(dialog[open]) .scroll-ruler{display:none}
+@media(max-width:850px){.scroll-ruler{top:64px;bottom:20px;width:12px}.scroll-ruler::before,.scroll-ruler-thumb{left:2px;width:6px}}
+@media print{.scroll-ruler{display:none!important}}
+
+/* Soft viewport edge: content passes beneath it; navigation remains above. */
+.page-top-fade{position:fixed;inset:0 0 auto;height:112px;z-index:60;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(8,8,8,.72),rgba(8,8,8,.24) 45%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.scroll-ruler{-webkit-mask-image:linear-gradient(transparent,#000 64px);mask-image:linear-gradient(transparent,#000 64px)}
+.navigation-open .page-top-fade,.nav-floating .page-top-fade,.mobile-nav-open .page-top-fade,.slide-modal-open .page-top-fade,body:has(dialog[open]) .page-top-fade{visibility:hidden}
+@media(max-width:850px){.page-top-fade{height:88px}.scroll-ruler{-webkit-mask-image:linear-gradient(transparent,#000 48px);mask-image:linear-gradient(transparent,#000 48px)}}
+@media print{.page-top-fade{display:none!important}}

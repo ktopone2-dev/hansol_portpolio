@@ -110,3 +110,7 @@ body.detail-open .project-detail .detail-topbar button[data-close],body.detail-o
 /* Shared detail explanation typography, desktop and mobile. */
 .project-detail.renewal-detail .detail-hero :is(.renewal-overview,.project-case-story,.project-context-grid) :is(h2,h3){font-size:18px!important;}
 .project-detail.renewal-detail .detail-hero :is(.renewal-overview,.project-case-story,.project-context-grid) p{font-size:14px!important;line-height:1.8!important;}
+
+/* Page screens are one continuous composition, never individually revealed. */
+.project-detail.renewal-detail .project-screen-gallery>figure,.project-detail.renewal-detail .project-screen-gallery>.project-video{margin:0!important;padding:0!important;opacity:1;transform:none;}
+.project-screen-gallery>figure img{display:block;width:100%;height:auto;}

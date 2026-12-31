@@ -1,5 +1,4 @@
-/* Intro-compatible background only. Hero text, spacing and dimensions stay unchanged. */
-#portfolio-main>#top>.horizon-scene{opacity:calc(1 - var(--hero-progress,0));transform:none;background:#100b0b;-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);}
-#portfolio-main>#top>.horizon-scene>:is(.horizon-atmosphere,.horizon-arc,.horizon-noise){display:none;}
-.hero-flow-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;}
-@media(prefers-reduced-motion:reduce){#portfolio-main>#top>.horizon-scene{transform:none;}}
+/* Plain black page background; intro renderer remains independent. */
+html,body,body.detail-open{background:#080808!important}
+.page-flow-canvas,#portfolio-main>#top>.horizon-scene,body>.intro-gradient{display:none!important}
+body.detail-open .project-detail{background:#080808!important}
